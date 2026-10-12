@@ -4,6 +4,8 @@ tap "entireio/tap", trusted: { casks: ["entire@nightly", "entireio@nightly"] }
 brew "claude-squad"
 # Agent multiplexer that lives in your terminal
 brew "herdr"
+# Create, run, and share large language models (LLMs)
+brew "ollama"
 # Microsoft SQL Server command-line interface
 brew "sqlcmd"
 # Command-line unarchiving tools supporting multiple formats
