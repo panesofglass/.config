@@ -2,7 +2,15 @@ Redgate/
 configstore/
 gatsby/
 gh/
+herdr/herdr-server.log
+herdr/session-snapshots/
+herdr/**/session*.json
+herdr/session*.json
+nvim/.gitignore.hm-backup
+nvim/.neoconf.json.hm-backup
+nvim/**/*.hm-backup
 op/config
 op/op-daemon.sock
 packer/
+tmux/**/*.hm-backup
 tmux/plugins/

@@ -1,4 +1,1 @@
-# 💤 LazyVim
-
-A starter template for [LazyVim](https://github.com/LazyVim/LazyVim).
-Refer to the [documentation](https://lazyvim.github.io/installation) to get started.
+/nix/store/3n9n5gbs2s85ywdrzjzfj44wkq8k35kf-home-manager-files/.config/nvim/README.md

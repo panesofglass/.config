@@ -1,3 +1,1 @@
--- Options are automatically loaded before lazy.nvim startup
--- Default options that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/options.lua
--- Add any additional options here
+/nix/store/3n9n5gbs2s85ywdrzjzfj44wkq8k35kf-home-manager-files/.config/nvim/lua/config/options.lua

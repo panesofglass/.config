@@ -1,4 +1,1 @@
-return {
-  "ionide/Ionide-vim",
-  event = "LazyFile",
-}
+/nix/store/3n9n5gbs2s85ywdrzjzfj44wkq8k35kf-home-manager-files/.config/nvim/lua/plugins/ionide.lua
