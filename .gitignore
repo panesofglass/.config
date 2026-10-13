@@ -3,6 +3,9 @@ configstore/
 gatsby/
 gh/
 herdr/herdr-server.log
+herdr/herdr-client.log
+homebrew/Brewfile
+homebrew/*.hm-backup
 herdr/session-snapshots/
 herdr/**/session*.json
 herdr/session*.json
