@@ -1,0 +1,285 @@
+[
+  {
+    "plugin_id": "cockpit",
+    "name": "Cockpit",
+    "version": "1.10.0",
+    "min_herdr_version": "0.7.5",
+    "description": "See every coding agent you are running and what it is working on: one agent per space, any agent herdr runs, with pinned inbox, to-do, runbook, meetings, monitor, routines and mail spaces, PR peek popups, E2E tests in terminal-browser beside the agent",
+    "manifest_path": "/Users/ryanr/.config/herdr/plugins/github-installations/cockpit-1f4f4954cb64/40669-0/checkout/herdr/herdr-plugin.toml",
+    "plugin_root": "/Users/ryanr/.config/herdr/plugins/github-installations/cockpit-1f4f4954cb64/40669-0/checkout/herdr",
+    "enabled": true,
+    "platforms": [
+      "macos",
+      "linux"
+    ],
+    "startup": [
+      {
+        "command": [
+          "sh",
+          "sync-spaces.sh"
+        ]
+      },
+      {
+        "command": [
+          "sh",
+          "pin-spaces.sh"
+        ]
+      },
+      {
+        "command": [
+          "sh",
+          "ensure-spaces.sh"
+        ]
+      },
+      {
+        "command": [
+          "sh",
+          "prune-browsers.sh"
+        ]
+      },
+      {
+        "command": [
+          "sh",
+          "whats-new.sh"
+        ]
+      },
+      {
+        "command": [
+          "sh",
+          "cockpit.sh",
+          "actions",
+          "sidebar"
+        ]
+      }
+    ],
+    "events": [
+      {
+        "on": "pane.agent_status_changed",
+        "command": [
+          "sh",
+          "agent-status.sh"
+        ]
+      },
+      {
+        "on": "pane.agent_status_changed",
+        "command": [
+          "sh",
+          "cockpit.sh",
+          "actions",
+          "sidebar"
+        ]
+      },
+      {
+        "on": "pane.closed",
+        "command": [
+          "sh",
+          "cockpit.sh",
+          "actions",
+          "sidebar"
+        ]
+      },
+      {
+        "on": "pane.closed",
+        "command": [
+          "sh",
+          "prune-browsers.sh"
+        ]
+      },
+      {
+        "on": "pane.moved",
+        "command": [
+          "sh",
+          "cockpit.sh",
+          "actions",
+          "sidebar"
+        ]
+      },
+      {
+        "on": "pane.moved",
+        "command": [
+          "sh",
+          "sync-spaces.sh"
+        ]
+      },
+      {
+        "on": "tab.closed",
+        "command": [
+          "sh",
+          "cockpit.sh",
+          "actions",
+          "sidebar"
+        ]
+      },
+      {
+        "on": "tab.created",
+        "command": [
+          "sh",
+          "cockpit.sh",
+          "actions",
+          "sidebar"
+        ]
+      },
+      {
+        "on": "tab.focused",
+        "command": [
+          "sh",
+          "recap-check.sh"
+        ]
+      },
+      {
+        "on": "tab.renamed",
+        "command": [
+          "sh",
+          "cockpit.sh",
+          "actions",
+          "sidebar"
+        ]
+      },
+      {
+        "on": "tab.renamed",
+        "command": [
+          "sh",
+          "sync-spaces.sh"
+        ]
+      },
+      {
+        "on": "workspace.closed",
+        "command": [
+          "sh",
+          "ensure-spaces.sh"
+        ]
+      },
+      {
+        "on": "workspace.created",
+        "command": [
+          "sh",
+          "pin-spaces.sh"
+        ]
+      },
+      {
+        "on": "workspace.moved",
+        "command": [
+          "sh",
+          "pin-spaces.sh"
+        ]
+      },
+      {
+        "on": "workspace.reordered",
+        "command": [
+          "sh",
+          "pin-spaces.sh"
+        ]
+      },
+      {
+        "on": "worktree.created",
+        "command": [
+          "sh",
+          "pin-spaces.sh"
+        ]
+      },
+      {
+        "on": "worktree.opened",
+        "command": [
+          "sh",
+          "pin-spaces.sh"
+        ]
+      }
+    ],
+    "panes": [
+      {
+        "id": "agents",
+        "title": "Agents",
+        "placement": "popup",
+        "width": "80%",
+        "height": "75%",
+        "command": [
+          "sh",
+          "cockpit.sh",
+          "agents",
+          "pick"
+        ]
+      },
+      {
+        "id": "palette",
+        "title": "Cockpit",
+        "placement": "popup",
+        "width": "70%",
+        "height": "60%",
+        "command": [
+          "sh",
+          "cockpit.sh",
+          "palette"
+        ]
+      },
+      {
+        "id": "peek",
+        "title": "Peek",
+        "placement": "popup",
+        "width": "85%",
+        "height": "85%",
+        "command": [
+          "sh",
+          "peek.sh"
+        ]
+      },
+      {
+        "id": "queue",
+        "title": "Queue",
+        "placement": "popup",
+        "width": "60%",
+        "height": "50%",
+        "command": [
+          "sh",
+          "cockpit.sh",
+          "queue",
+          "pick"
+        ]
+      },
+      {
+        "id": "recap",
+        "title": "Recap",
+        "placement": "popup",
+        "width": "70%",
+        "height": "60%",
+        "command": [
+          "sh",
+          "recap.sh"
+        ]
+      },
+      {
+        "id": "start-work",
+        "title": "Start work",
+        "placement": "popup",
+        "width": "70%",
+        "height": "80%",
+        "command": [
+          "sh",
+          "cockpit.sh",
+          "start-work"
+        ]
+      },
+      {
+        "id": "whats-new",
+        "title": "What's new",
+        "placement": "popup",
+        "width": "70%",
+        "height": "75%",
+        "command": [
+          "sh",
+          "cockpit.sh",
+          "options",
+          "ask"
+        ]
+      }
+    ],
+    "source": {
+      "kind": "github",
+      "owner": "quaresc",
+      "repo": "cockpit",
+      "subdir": "herdr",
+      "resolved_commit": "3aff66a9d9c7aa0150dbf3733f0af7233b9ab6c1",
+      "managed_path": "/Users/ryanr/.config/herdr/plugins/github-installations/cockpit-1f4f4954cb64/40669-0/checkout",
+      "installed_unix_ms": 1796495681863
+    }
+  }
+]

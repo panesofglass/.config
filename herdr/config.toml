@@ -66,6 +66,42 @@ version_check = true
 # Check herdr.dev for remote agent-detection manifest updates in the background.
 manifest_check = true
 
+# Spaces: the pinned ones by name, then the counts cockpit reports on the inbox space and the app spaces.
+[ui.sidebar.spaces]
+rows = [
+  # Only the pinned spaces, labelled "<icon>  <name>" (the two spaces tell them); agent spaces render blank, the agent panel below lists them.
+  [{ token = "workspace", rules = [{ contains = "  " }, { contains = "", hide = true }] }],
+  [{ token = "$review", dim = true }],
+  [{ token = "$ci_fail", fg = "#FF8080" }, { token = "$ci_ok", dim = true }],
+  [{ token = "$tickets", dim = true }],
+  [{ token = "$limits", dim = true }],
+  # Each app space's count, one row for all since a space has one app (the mail space's messages that need you too);
+  # monitor and routines red when something failed.
+  [
+    { token = "$mail", dim = true },
+    { token = "$todo", dim = true },
+    { token = "$runbook", dim = true },
+    { token = "$meetings", fg = "#FFC799" },
+    { token = "$monitor_bad", fg = "#FF8080" },
+    { token = "$monitor", dim = true },
+    { token = "$routines_bad", fg = "#FF8080" },
+    { token = "$routines", dim = true },
+    { token = "$review_space", dim = true },
+  ],
+  # The actions space's sessions, one per line with its state; one waiting for you in the accent colour.
+  [{ token = "$act_1", dim = true }, { token = "$act_1_wait", fg = "#FFC799" }],
+  [{ token = "$act_2", dim = true }, { token = "$act_2_wait", fg = "#FFC799" }],
+  [{ token = "$act_3", dim = true }, { token = "$act_3_wait", fg = "#FFC799" }],
+  [{ token = "$act_4", dim = true }, { token = "$act_4_wait", fg = "#FFC799" }],
+  [{ token = "$act_5", dim = true }, { token = "$act_5_wait", fg = "#FFC799" }],
+  [{ token = "$act_6", dim = true }, { token = "$act_6_wait", fg = "#FFC799" }],
+  # What runs in the other pinned spaces, one terminal per line with its agent and state; one waiting for you in the accent colour.
+  [{ token = "$term_1", dim = true }, { token = "$term_1_wait", fg = "#FFC799" }],
+  [{ token = "$term_2", dim = true }, { token = "$term_2_wait", fg = "#FFC799" }],
+  [{ token = "$term_3", dim = true }, { token = "$term_3_wait", fg = "#FFC799" }],
+  [{ token = "$term_4", dim = true }, { token = "$term_4_wait", fg = "#FFC799" }],
+]
+
 [keys]
 # Prefix key to enter prefix mode (default: "ctrl+b")
 # Examples: "ctrl+b", "f12", "esc", "-"
@@ -99,6 +135,10 @@ prefix = "ctrl+b"
 # remote_image_paste = "ctrl+v" # only active in herdr --remote; empty disables raw-key image paste
 new_tab = "prefix+t"
 rename_tab = "prefix+shift+t"
+
+# Agents: state, task and the pane beside it, context percentage; under it repo · ticket, red when its PR fails CI.
+[ui.sidebar.agents]
+rows = [["state_icon", "workspace"]]
 # previous_tab = "prefix+p"
 # next_tab = "prefix+n"
 # move_tab_previous = ""   # optional, e.g. "alt+shift+left" moves the tab toward the front
@@ -148,6 +188,34 @@ command = "lazygit"
 width = "80%"
 height = "80%"
 
+[ui.sidebar.agents.rows_by_agent]
+claude = [
+  [
+    "state_icon",
+    # The agent's topic; with a pane beside it, split like a browser's split view: topic │ page +N.
+    { token = "$agent", bold = true },
+    { token = "$side_sep", dim = true },
+    { token = "$side", fg = "#FFC799" },
+    { token = "$ctx_ok", dim = true },
+    { token = "$ctx_warn", fg = "#FFC799" },
+    { token = "$ctx_hot", fg = "#FF8080", bold = true },
+  ],
+  [
+    { token = "$work", dim = true },
+    { token = "$work_run", fg = "#FFC799", dim = true },
+    { token = "$work_fail", fg = "#FF8080" },
+  ],
+  [{ token = "$clash", fg = "#FF8080", bold = true }],
+]
+
+# The palette over the pane in view: every app's items, the week's events, past sessions and cockpit's commands; over a
+# Claude session, a found item can go into it.
+[[keys.command]]
+key = "prefix+space"
+type = "shell"
+command = "sh ~/.config/cockpit/herdr/palette.sh"
+description = "cockpit palette"
+
 # Legacy indexed shortcut config is still parsed for compatibility.
 # Prefer switch_tab, switch_workspace, and focus_agent for new configs.
 # [keys.indexed]
@@ -158,6 +226,13 @@ height = "80%"
 # Size of the virtual terminal used when no client is attached.
 # Attached clients always use their own terminal size.
 [server]
+
+# Every agent: who needs you, answered from the popup, with recap, go and snooze.
+[[keys.command]]
+key = "prefix+shift+a"
+type = "shell"
+command = "sh ~/.config/cockpit/herdr/popup.sh agents"
+description = "agents"
 # headless_cols = 120
 # headless_rows = 40
 
@@ -269,6 +344,16 @@ height = "80%"
 # Agent status indicators: "dots" preserves the compact color marks; "symbols" uses
 # distinct static glyphs for blocked, working, done, idle, and unknown states.
 status_indicators = "symbols"
+hide_tab_bar_when_single_tab = true
+sidebar_width = 34
+agent_panel_sort = "priority"
+
+# The prompt queue of the agent in view: follow-ups sent once it is free.
+[[keys.command]]
+key = "prefix+shift+q"
+type = "shell"
+command = "sh ~/.config/cockpit/herdr/popup.sh queue"
+description = "prompt queue"
 
 # Expanded agent rows. Built-ins are state_icon, state_text, machine, workspace, tab,
 # pane, agent, terminal_title, and terminal_title_stripped.
@@ -297,6 +382,14 @@ status_indicators = "symbols"
 
 # Background notification popup delivery
 [ui.toast]
+delivery = "herdr"
+
+# Start work: a prompt, a ticket's key or a PR's URL becomes a worktree, a space and an agent, planned before Enter.
+[[keys.command]]
+key = "prefix+shift+s"
+type = "shell"
+command = "sh ~/.config/cockpit/herdr/popup.sh start-work"
+description = "start work"
 # off = disable pop-up notifications
 # herdr = show in-app toasts
 # terminal = ask the outer terminal to show a desktop notification
@@ -305,14 +398,35 @@ status_indicators = "symbols"
 # delay_seconds = 1
 
 [ui.toast.herdr]
+
+# The agents a restart stopped, resumed where they were.
+[[keys.command]]
+key = "prefix+shift+u"
+type = "shell"
+command = "sh ~/.config/cockpit/herdr/cockpit.sh resume all"
+description = "resume agents"
 # position = "bottom-right"
 
 [ui.toast.clipboard]
+
+# The page of the terminal-browser beside the focused pane, in the default browser.
+[[keys.command]]
+key = "prefix+f"
+type = "shell"
+command = "sh ~/.config/cockpit/herdr/browse.sh --external"
+description = "page beside, in the default browser"
 # enabled = true
 # position = "bottom-center"
 
 # Play sounds when agents change state in background workspaces
 [ui.sound]
+
+# Jump to the pinned spaces.
+[[keys.command]]
+key = "prefix+i"
+type = "shell"
+command = "sh ~/.config/cockpit/herdr/focus-space.sh inbox"
+description = "inbox space"
 # enabled = true
 # Optional custom mp3 sound files. Relative paths are resolved from this config file's directory.
 # path = "sounds/notification.mp3"   # one mp3 file for all sound notifications
@@ -325,11 +439,23 @@ status_indicators = "symbols"
 # droid = "off"
 
 [session]
+
+[[keys.command]]
+key = "prefix+t"
+type = "shell"
+command = "sh ~/.config/cockpit/herdr/focus-space.sh terminal"
+description = "terminal space"
 # Resume supported AI-agent panes into their native conversation sessions after
 # a Herdr server restart. Requires official integrations that report session refs.
 # resume_agents_on_restore = true
 
 [remote]
+
+[[keys.command]]
+key = "prefix+a"
+type = "shell"
+command = "sh ~/.config/cockpit/herdr/focus-space.sh actions"
+description = "actions space"
 # Whether herdr manages the ssh config used for `herdr --remote`.
 # When true (default), herdr runs remote ssh through a generated config that
 # includes your ~/.ssh/config first and adds ServerAliveInterval/
@@ -345,6 +471,12 @@ status_indicators = "symbols"
 # allow_nested = false
 # Save recent pane screen history across full server restarts.
 pane_history = false
+
+[[keys.command]]
+key = "prefix+d"
+type = "shell"
+command = "sh ~/.config/cockpit/herdr/focus-space.sh to-do"
+description = "to-do space"
 # While prefix mode is active, temporarily switch the host input source to
 # an ASCII-capable mode so prefix commands register even when an IME is
 # active, then restore the previous input source when prefix mode exits. On
@@ -369,6 +501,44 @@ pane_history = false
 # cjk_ime_cursor_shape = "steady_block"
 
 [advanced]
+
+[[keys.command]]
+key = "prefix+u"
+type = "shell"
+command = "sh ~/.config/cockpit/herdr/focus-space.sh runbook"
+description = "runbook space"
+
+[[keys.command]]
+key = "prefix+m"
+type = "shell"
+command = "sh ~/.config/cockpit/herdr/focus-space.sh meetings"
+description = "meetings space"
+
+[[keys.command]]
+key = "prefix+o"
+type = "shell"
+command = "sh ~/.config/cockpit/herdr/focus-space.sh monitor"
+description = "monitor space"
+
+[[keys.command]]
+key = "prefix+y"
+type = "shell"
+command = "sh ~/.config/cockpit/herdr/focus-space.sh routines"
+description = "routines space"
+
+# The review space, when pinned: an agent's changes commented line by line and sent back to it.
+[[keys.command]]
+key = "prefix+shift+c"
+type = "shell"
+command = "sh ~/.config/cockpit/herdr/focus-space.sh review"
+description = "review space"
+
+# prefix+e is herdr's edit_scrollback, so mail takes prefix+shift+e.
+[[keys.command]]
+key = "prefix+shift+e"
+type = "shell"
+command = "sh ~/.config/cockpit/herdr/focus-space.sh mail"
+description = "mail space"
 # Maximum scrollback buffer size in bytes retained per pane terminal.
 # Matches Ghostty's default scrollback-limit behavior.
 # scrollback_limit_bytes = 10000000

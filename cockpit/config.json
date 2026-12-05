@@ -1,0 +1,36 @@
+{
+  "reposDir": "~/Code",
+  "github": {
+    "enabled": true,
+    "org": ""
+  },
+  "tickets": {
+    "enabled": false
+  },
+  "ci": {
+    "enabled": true,
+    "name": "GitHub",
+    "server": ""
+  },
+  "calendar": {
+    "enabled": false
+  },
+  "platform": {
+    "enabled": false
+  },
+  "mail": {
+    "enabled": false
+  },
+  "e2eBrowser": "chrome",
+  "spaces": [
+    "inbox",
+    "terminal",
+    "actions",
+    "to-do",
+    "runbook",
+    "routines"
+  ],
+  "agents": {
+    "default": "pi"
+  }
+}
